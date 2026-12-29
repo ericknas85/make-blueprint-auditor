@@ -5,6 +5,7 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34d399.svg)](#quick-start)
 [![Tests](https://img.shields.io/badge/Tests-9%20passing-34d399.svg)](tests/)
 [![CI Matrix](https://img.shields.io/badge/CI-Ubuntu_%7C_Windows_%7C_macOS-34d399.svg)](.github/workflows/validate.yml)
+[![Glama MCP Score](https://glama.ai/mcp/servers/ericknas85/make-blueprint-auditor/badges/score.svg)](https://glama.ai/mcp/servers/ericknas85/make-blueprint-auditor)
 
 **[Ler em Portugues (PT-BR)](README.pt-BR.md)**
 
