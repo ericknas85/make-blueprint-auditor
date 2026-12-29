@@ -1,0 +1,48 @@
+{
+  "name": "Shopify Catalog Pipeline (Healthy Demo)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": { "hook": 99999 },
+      "mapper": {},
+      "metadata": { "designer": { "x": 0, "y": 0 } }
+    },
+    {
+      "id": 2,
+      "module": "datastore:SearchRecords",
+      "version": 1,
+      "filter": {
+        "name": "Has SKU and valid payload",
+        "conditions": [[{ "a": "{{1.sku}}", "o": "exist" }]]
+      },
+      "mapper": { "datastore": "processed_events", "key": "{{1.event_id}}" }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "filter": {
+        "name": "Not yet processed (idempotent)",
+        "conditions": [[{ "a": "{{2.key}}", "o": "notexist" }]]
+      },
+      "mapper": {
+        "url": "https://mystore.myshopify.com/admin/api/2025-01/graphql.json",
+        "headers": [{ "name": "X-Shopify-Access-Token", "value": "{{env.SHOPIFY_TOKEN}}" }]
+      },
+      "onerror": [
+        {
+          "id": 90,
+          "module": "builtin:Break",
+          "version": 1,
+          "mapper": {}
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true, "sequential": true }
+  }
+}

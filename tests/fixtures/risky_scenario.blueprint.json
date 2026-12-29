@@ -1,0 +1,44 @@
+{
+  "name": "Shopify Order Sync (Risky Demo)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": { "hook": 12345 },
+      "mapper": {},
+      "metadata": { "designer": { "x": 0, "y": 0 } }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "mapper": { "array": "{{1.line_items}}" },
+      "metadata": { "designer": { "x": 300, "y": 0 } }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "mapper": {
+        "url": "https://api.example.com/v1/sync?api_key=sk-live-1234567890abcdef123456",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer shpat_abcdef1234567890abcdef123456" }
+        ],
+        "data": "{\"cpf\": \"123.456.789-01\", \"email\": \"cliente@empresa.com.br\"}"
+      },
+      "metadata": { "designer": { "x": 600, "y": 0 } }
+    },
+    {
+      "id": 4,
+      "module": "openai-gpt-3:CreateCompletion",
+      "version": 1,
+      "mapper": { "prompt": "Classify {{2.title}}" },
+      "metadata": { "designer": { "x": 900, "y": 0 } }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true, "sequential": false }
+  }
+}

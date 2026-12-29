@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ericknas85/make-blueprint-auditor",
+  "title": "Make Blueprint Auditor",
+  "description": "Local-first static auditor, ops cost estimator, LGPD/PII leak detector, Mermaid generator, and MCP Server for Make.com blueprint.json scenarios. Zero Python dependencies.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/ericknas85/make-blueprint-auditor",
+  "repository": {
+    "url": "https://github.com/ericknas85/make-blueprint-auditor",
+    "source": "github"
+  },
+  "license": "MIT",
+  "transport": {
+    "type": "stdio",
+    "command": "python",
+    "args": [
+      "bin/mcp_server.py"
+    ]
+  }
+}
